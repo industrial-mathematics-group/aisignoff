@@ -2,6 +2,10 @@
 
 What changed in each release. Changes that can break a workflow are marked **Breaking**; see [Compatibility](compatibility.md) for what counts.
 
+## 0.31.1
+
+- **Levels (history):** the AI review boxes of the templates of `SIGNOFF.toml` version 3 and before are read by what they say. Their A1 ("the AI that wrote the change checked its own work") is A0, today's self-check; their A2 ("a new AI session, without the generating conversation"), which has the words of today's A1, is A1, by the models that wrote the change unless the box names one. Up to 0.31.0, a commit that ticked the old A2 box without a model was an A2 that names no reviewer, which `lint` failed on, and that only a `[[commits]]` correction of its AI review could settle, which 0.31 no longer has. Commits that ticked the old self-check box drop from A1 to A0.
+
 ## 0.31.0
 
 Two modes that don't mix: **static** declarations, where `SIGNOFF.toml`'s annotations declare everything, and **history**, where git's history declares the lines and `SIGNOFF.toml` never declares an AI review. See [Two modes](signoff-toml.md#two-modes) and [Upgrading](migrating.md#to-031).

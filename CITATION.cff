@@ -7,7 +7,7 @@ authors:
   - family-names: "Jung"
     given-names: "Pascal"
     orcid: "https://orcid.org/0009-0000-1223-4611"
-version: "0.31.0"
+version: "0.31.1"
 license: "MIT"
 repository-code: "https://github.com/industrial-math/aisignoff"
 url: "https://www.industrial-mathematics.org/aisignoff/"

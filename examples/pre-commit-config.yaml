@@ -3,7 +3,7 @@
 # then run "pre-commit install".
 repos:
   - repo: https://github.com/industrial-math/aisignoff
-    rev: v0.31.0   # a release tag, the same version as in your workflows
+    rev: v0.31.1   # a release tag, the same version as in your workflows
     hooks:
       - id: aisignoff-lint
 
@@ -14,6 +14,6 @@ repos:
   #       name: aisignoff lint
   #       entry: aisignoff lint
   #       language: python
-  #       additional_dependencies: ["aisignoff==0.31.0"]
+  #       additional_dependencies: ["aisignoff==0.31.1"]
   #       pass_filenames: false
   #       always_run: true

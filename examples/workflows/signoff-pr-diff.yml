@@ -27,7 +27,7 @@ env:
   # the gate reads the organisation's default (aisignoff/gate.toml in its .github repository) through GitHub's API:
   # with the job's token, not unauthenticated, which a busy runner can hit the rate limit of
   GH_TOKEN: ${{ github.token }}
-  AISIGNOFF_VERSION: "0.31.0"   # pin a release, so a new version can't break your CI unannounced
+  AISIGNOFF_VERSION: "0.31.1"   # pin a release, so a new version can't break your CI unannounced
 
 jobs:
   diff:

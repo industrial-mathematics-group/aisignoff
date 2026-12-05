@@ -148,3 +148,34 @@ def test_static_results_say_they_are_self_declared(static, tmp_path):
     assert "self-declared" in static.cli("report")[1]
     static.cli("badge", "--out", str(tmp_path / "b"))
     assert "(self-declared)" in (tmp_path / "b" / "aisignoff-generation.json").read_text()
+
+
+# ---------------------------------------------------------------- the boxes of an old template (0.31.1)
+OLD_BOXES = """Old PR
+
+Generation:
+- [x] **G3** AI-autonomous
+- [x] **Claude Opus 5** (Anthropic)
+
+Human review:
+- [x] **H1** I ran the tests
+
+AI review (leave all unticked for A0; AI-written changes need at least
+A1; the highest ticked one counts):
+- [{a1}] **A1** The AI that wrote the change checked its own work: it ran
+the tests and reviewed the result (not for human-written changes, G0)
+- [{a2}] **A2** A new AI session, without the generating conversation,
+reviewed the final change and ran the tests. Model, if not one of the
+above:
+- [ ] **A3** A different model of similar or higher capability reviewed
+it extensively or benchmarked it: new tests, reference methods or
+solutions. Model:
+"""
+
+
+@pytest.mark.parametrize("a1,a2,level,by", [(" ", "x", "A1", ["Claude Opus 5 (Anthropic), new session without the generating conversation"]),
+                                            ("x", " ", "A0", [])])
+def test_the_ai_boxes_of_an_old_template_are_read_by_their_words(a1, a2, level, by):
+    from aisignoff.history import parse_checkboxes
+    pieces = parse_checkboxes(OLD_BOXES.format(a1=a1, a2=a2), "Jane <j@x>", "commit abc")
+    assert pieces[2].level == level and list(pieces[2].names) == by
